@@ -127,6 +127,22 @@
             text-decoration: underline;
             text-underline-offset: 2px;
         }
+        /* Links that leave the site carry a small arrow, so they read
+           differently from the names that open a note in place. The arrow
+           sits in the link's right padding, so it never wraps alone. */
+        .ext {
+            padding-right: 0.68em;
+        }
+        .ext::after {
+            content: "";
+            position: absolute;
+            width: 0.5em;
+            height: 0.5em;
+            margin: 0.32em 0 0 0.14em;
+            background: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
         .inline-note {
             color: #555;
         }
@@ -204,9 +220,9 @@
                         <name>Everest Yang</name>
                     </p>
                     <p>
-                        I am a CS student at Brown in the Intelligent Robot Lab, advised by George D. Konidaris.
-                        I also work with Igor Shuryak at Columbia Medical Center.
-                        I was honored to receive the <a href="https://www.brown.edu/news/2026-05-12/fellowships-goldwater-oxcam-knight-hennessy" target="_blank" rel="noopener">Barry M. Goldwater Scholarship</a>.
+                        I am a CS student at Brown in the Intelligent Robot Lab, advised by <a class="ext" href="https://cs.brown.edu/people/gdk/" target="_blank" rel="noopener">George D. Konidaris</a>.
+                        I also work with <a class="ext" href="https://www.crr.columbia.edu/profile/igor-shuryak-md" target="_blank" rel="noopener">Igor Shuryak</a> at Columbia Medical Center.
+                        I was honored to receive the <a class="ext" href="https://www.brown.edu/news/2026-05-12/fellowships-goldwater-oxcam-knight-hennessy" target="_blank" rel="noopener">Barry M. Goldwater Scholarship</a>.
                     </p>
                     <p class="has-notes">
                         I am broadly interested in
@@ -229,22 +245,22 @@
                         <a class="inline-trigger" href="#note-anduril" role="button" aria-expanded="false" aria-controls="note-anduril">Anduril Industries</a>,
                         <a class="inline-trigger" href="#note-zeta" role="button" aria-expanded="false" aria-controls="note-zeta">Zeta Surgical</a>,
                         <a class="inline-trigger" href="#note-aws" role="button" aria-expanded="false" aria-controls="note-aws">Amazon Web Services</a>,
-                        and <a class="inline-trigger" href="#note-nasa" role="button" aria-expanded="false" aria-controls="note-nasa">NASA</a>. (Click to expand!)
+                        and <a class="inline-trigger" href="#note-nasa" role="button" aria-expanded="false" aria-controls="note-nasa">NASA</a>. I was also a fellow at 8VC and Pear VC. Currently, I am the Undergraduate President of Brown's CS Department.
                     </p>
                     <p class="inline-note" id="note-netflix">
-                        At <a href="https://research.netflix.com/" target="_blank" rel="noopener">Netflix Research</a>, I worked on Transformer architectures and foundation models, focusing on large-scale pretraining, post-training, and inference optimization. I received a return offer.
+                        At <a class="ext" href="https://research.netflix.com/" target="_blank" rel="noopener">Netflix</a>, I was the first undergraduate Research Scientist Intern, working on Transformer architectures and foundation models with a focus on large-scale pretraining, post-training, and inference. I received a return offer.
                     </p>
                     <p class="inline-note" id="note-anduril">
-                        At <a href="https://www.anduril.com/" target="_blank" rel="noopener">Anduril Industries</a>, I built distributed ML infrastructure for the Lattice C2 Platform and worked on autonomy and perception algorithms for the Fury YFQ-44 fighter jet. I received a return offer.
+                        At <a class="ext" href="https://www.anduril.com/" target="_blank" rel="noopener">Anduril Industries</a>, I built distributed ML infrastructure for the Lattice C2 Platform and worked on autonomy and perception algorithms for the Fury YFQ-44 fighter jet. I received a return offer.
                     </p>
                     <p class="inline-note" id="note-zeta">
-                        At <a href="https://www.zetasurgical.com/" target="_blank" rel="noopener">Zeta Surgical</a>, a Series A startup, I worked on vision-based robotic navigation for neurosurgery and developed focused ultrasound algorithms for transcranial targeting. I received a return offer.
+                        At <a class="ext" href="https://www.zetasurgical.com/" target="_blank" rel="noopener">Zeta Surgical</a>, a Series A startup, I worked on vision-based robotic navigation for neurosurgery and developed focused ultrasound algorithms for transcranial targeting. I received a return offer.
                     </p>
                     <p class="inline-note" id="note-aws">
-                        At <a href="https://aws.amazon.com/" target="_blank" rel="noopener">Amazon Web Services</a>, I worked on LLM inference and post-training for foundation models, including RLHF, distillation, and model evaluation on Amazon Bedrock. I received a return offer.
+                        At <a class="ext" href="https://aws.amazon.com/" target="_blank" rel="noopener">Amazon Web Services</a>, I worked on LLM inference and post-training for foundation models, including RLHF, distillation, and model evaluation on Amazon Bedrock. I received a return offer.
                     </p>
                     <p class="inline-note" id="note-nasa">
-                        At <a href="https://www.nasa.gov/johnson/engineering/" target="_blank" rel="noopener">NASA Johnson Space Center</a>, I developed lunar Wi-Fi &amp; 3GPP infrastructure for Artemis IV and researched Wi-Fi signal propagation aboard the ISS using Astrobee. I received a return offer.
+                        At <a class="ext" href="https://www.nasa.gov/johnson/engineering/" target="_blank" rel="noopener">NASA Johnson Space Center</a>, I developed lunar Wi-Fi &amp; 3GPP infrastructure for Artemis IV and researched Wi-Fi signal propagation aboard the ISS using Astrobee. I received a return offer.
                     </p>
                     <p style="margin-top:18px">
                         If you'd like to chat, please reach out &mdash; I love meeting new people!
@@ -350,7 +366,7 @@
             <tr>
                 <td colspan="2" style="padding:20px 20px 2px 20px">
                     <p style="text-align:right;font-size:12px;color:#888;margin:0">
-                        <a href="https://github.com/jonbarron/jonbarron.github.io" target="_blank" rel="noopener">Website template from Jon Barron</a>.<br>
+                        <a href="https://github.com/jonbarron/jonbarron.github.io" target="_blank" rel="noopener">Website template from Jon Barron</a><br>
                         <span style="color:#000000">Last updated 11/12/26</span>
                     </p>
                 </td>
